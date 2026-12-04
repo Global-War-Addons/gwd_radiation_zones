@@ -1,0 +1,25 @@
+; Манифест аддона. Тот же файл кладётся в корень пакета (zip) каждой версии.
+; Формат и поля: wiki/doc/plugins/manifest.md. Комментарий - от ";" или "//" до конца строки.
+; План аддона: plans/addons_gwd_wave/spec.md (раздел 03, подраздел А3; папка воркспейса plans).
+;
+; gwd_radiation_zones - радиоактивные пятна после выброса: на открытых уровнях из белого списка рядом со смартами
+; (не у баз и торговцев, не на игроке) появляются заражённые участки, которые держатся до следующего выброса или
+; заданное число игровых часов. Зоны ведёт библиотека gwd_zones. Файлы базы аддон не заменяет.
+
+[addon]
+id       = gwd_radiation_zones   ; = имя репо: a-z 0-9 _, до 64 символов; префикс gwd_ - аддоны команды
+version  = 0.1.0                 ; MAJOR.MINOR.PATCH; релиз этой версии - тег v0.1.0
+type     = script                ; content | graphics | audio | script | ui | localization | library | location
+api_min  = 0.1.0                 ; версия API аддонов, под которую написан КОД аддона
+game     = Global-War-Dev        ; релизы игры, для которых аддон: лаунчер ставит его только туда
+depends  = gwd_zones             ; библиотека зон (id через запятую, условия версии - >=0.1.0); грузится раньше
+; load_after   =
+
+; Опасные возможности Lua-кода. Аддону они не нужны.
+[capabilities]
+; fs_write
+; ffi
+; os_exec
+
+[lua]                            ; Lua-часть, которую движок запускает сам
+entry = gwd_radiation_zones_main ; gamedata\scripts\gwd_radiation_zones_main.script: on_load(ctx), on_game_start(), on_unload(ctx)

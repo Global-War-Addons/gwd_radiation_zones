@@ -1,0 +1,35 @@
+; Настройки аддона gwd_radiation_zones: белый список уровней, правила выбора точек, типы пятен.
+; Строки "секция = ..." игроку не показываются (текст - в text\rus, text\eng).
+
+[settings]
+; Уровни, где после выброса появляются пятна (только открытое небо). Имена - как level.name().
+; Не входят: подземелья (l03u_*, l04u_*, l08u_*, l10u_*, l12u_*, l13u_*, labx8, jupiter_underground), l06_rostok, l11_*, l12_*, l13_generators и служебные.
+levels = l01_escape, l02_garbage, l03_agroprom, l04_darkvalley, l05_bar, l07_military, l08_yantar, l09_deadcity, l10_limansk, l10_radar, l10_red_forest, k00_marsh, k01_darkscape, k02_trucks_cemetery, y04_pole, zaton, jupiter, pripyat
+
+; Имена смартов, возле которых пятен быть не должно (кроме смартов-баз: те определяются сами по props.base > 0).
+exclude_smarts =
+
+; Пятно ставится в кольце вокруг смарта-якоря: расстояние от центра смарта, м
+anchor_dist_min = 30
+anchor_dist_max = 90
+; Минимальный отступ (плюс радиус пятна) от баз, смартов из exclude_smarts и онлайн-торговцев, м
+safe_radius = 80
+; Минимальный отступ (плюс радиус пятна) от центра ЛЮБОГО смарта, м
+smart_clear = 25
+; Минимальный зазор между пятнами (плюс радиусы), м
+zone_gap = 20
+; Сколько точек пробовать на одно пятно
+attempts = 40
+; Сила пятна: движок бросает её случайно от 0 до max_start_power секции, поэтому аддон задаёт силу сам:
+; max_start_power * (нижняя_доля .. 1). Нижняя доля для опции "сила пятен" слабее, вперемешку, сильнее (0..1).
+power_frac_min = 0.3, 0.5, 0.75
+
+[types]
+; секция = радиус_мин, радиус_макс, вес(слабее), вес(вперемешку), вес(сильнее)
+; Веса выбираются по опции "сила пятен". Секции - configs\zones\zone_field_radioactive.ltx (класс ZS_RADIO).
+zone_field_radioactive_weak = 14, 25, 40, 25, 5
+zone_field_radioactive_average = 12, 20, 20, 25, 15
+zone_field_radioactive_strong = 10, 16, 5, 10, 25
+zone_radioactive_weak = 8, 12, 25, 20, 5
+zone_radioactive_average = 8, 12, 8, 15, 20
+zone_radioactive_strong = 8, 10, 2, 5, 30

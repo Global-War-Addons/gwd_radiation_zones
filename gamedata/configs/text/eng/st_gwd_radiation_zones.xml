@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Strings of the gwd_radiation_zones addon (English). The same ids must be in text\rus\.
+  Option labels - ui_mm_<option id>, hints - ui_mm_<option id>_hint, the tab caption - ui_mm_gwd_radiation_zones.
+-->
+<string_table>
+    <!-- Options tab -->
+    <string id="ui_mm_gwd_radiation_zones">
+        <text>Radiation Zones</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_enabled">
+        <text>Radiation zones after a surge</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_enabled_hint">
+        <text>After a surge on open levels radioactive spots are left near smarts. Switching the addon off does not remove the spots that already appeared: they go by their time or by the console command gwd_radiation_zones_purge.</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_count_per_surge">
+        <text>Spots per surge</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_count_per_surge_hint">
+        <text>How many radioactive spots try to appear after each surge.</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_max_per_level">
+        <text>Max spots per level</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_max_per_level_hint">
+        <text>No new spots appear while the level already has this many spots of this addon.</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_lifetime_hours">
+        <text>Spot life time, game hours</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_lifetime_hours_hint">
+        <text>A spot disappears after this many game hours (or earlier, at the next surge, if clearing is on).</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_min_dist_actor">
+        <text>Not closer to the player, m</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_min_dist_actor_hint">
+        <text>A spot does not appear closer than this distance to the player (plus the radius of the spot).</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_strength_bias">
+        <text>Spot strength: 0 weaker, 1 mixed, 2 stronger</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_strength_bias_hint">
+        <text>0 - weak spots are likelier, 1 - weak, average and strong mixed, 2 - strong spots are likelier. The weights are in gwd_radiation_zones.ltx.</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_warn">
+        <text>Contamination warning</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_warn_hint">
+        <text>After a surge show a notification that contaminated areas appeared.</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_clear_on_surge">
+        <text>Clear spots at the next surge</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_clear_on_surge_hint">
+        <text>On: the start of a new surge "washes away" the old spots of this addon. Off: spots live until their time is out.</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_msg_entered">
+        <text>Message on entering a spot</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_msg_entered_hint">
+        <text>Show a notification when the player steps into a radioactive spot of this addon.</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_mark_on_map">
+        <text>Spot marks on the PDA map</text>
+    </string>
+    <string id="ui_mm_gwd_radiation_zones_mark_on_map_hint">
+        <text>Show the radioactive spots with a map mark (a plain base mark, not kept in the save). Off by default: the spots have to be found by yourself.</text>
+    </string>
+    <!-- Notification and console -->
+    <string id="st_gwd_rz_notify_title">
+        <text>Radiation</text>
+    </string>
+    <string id="st_gwd_rz_news_fallout">
+        <text>Contaminated areas appeared after the surge. Keep your dosimeter at hand.</text>
+    </string>
+    <string id="st_gwd_rz_msg_entered">
+        <text>You stepped into a radioactive spot. The dosimeter is off the scale.</text>
+    </string>
+    <string id="st_gwd_rz_spot_hint">
+        <text>Radioactive spot</text>
+    </string>
+    <string id="st_gwd_rz_cmd_purge_help">
+        <text>Remove all radioactive spots of the gwd_radiation_zones addon.</text>
+    </string>
+    <string id="st_gwd_rz_cmd_spawn_help">
+        <text>Test: queue N radioactive spots on the current level (gwd_radiation_zones_spawn [N]).</text>
+    </string>
+</string_table>
